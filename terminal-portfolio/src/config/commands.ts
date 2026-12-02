@@ -9,7 +9,7 @@ const allCommands: CommandDefinition[] = [
   { key: "education", description: "Degree and academic focus" },
   { key: "skills", description: "Technical skills and tools" },
   { key: "experience", description: "Roles and impact" },
-  { key: "projects", description: "Applied AI systems, products, and research" },
+  { key: "projects", description: "AI systems, products, and research" },
   { key: "writing", description: "Publications and writing" },
   { key: "resume", description: "View or download my resume" },
   { key: "contact", description: "How to reach me" },

@@ -66,7 +66,7 @@ export const portfolioSections = {
   story: { label: "Story", title: "How I got here" },
   work: {
     label: "Selected work",
-    title: "Applied AI systems",
+    title: "AI systems",
     intro: "Observability and control systems that make AI-assisted engineering easier to inspect, steer, and improve.",
   },
   thinking: { label: "Thinking", title: "How I think about AI" },
@@ -159,7 +159,7 @@ export const portfolioContent: PortfolioContent = {
     label: "Resume",
     pagePath: "/resume",
     documentPath: "/resume/document",
-    downloadName: "Ruttansh Bhatelia - Applied AI Resume.pdf",
+    downloadName: "Ruttansh Bhatelia - AI Engineer Resume.pdf",
     assetUrl:
       "https://ct1hcdcf6m57dpui.public.blob.vercel-storage.com/ruttansh-resume.pdf",
   },
@@ -167,9 +167,9 @@ export const portfolioContent: PortfolioContent = {
     name: "Ruttansh Bhatelia",
     shortName: "Rutts",
     handle: "0xRutts",
-    title: "Applied AI Engineer",
+    title: "AI Engineer",
     metaDescription:
-      "Applied AI Engineer. I build the systems around models: agent harnesses, orchestration, and evaluation-minded controls so AI work is reliable and reviewable.",
+      "AI Engineer. I build the systems around models: agent harnesses, orchestration, and evaluation-minded controls so AI work is reliable and reviewable.",
     headline: "Curious by default. Rigorous in practice.",
     hero:
       "I'm an AI engineer who needs to know why things are the way they are. Sometimes that's curiosity about something new. Sometimes it's a problem I can't let go of. Either way, my agents and I dig in until it's fixed for good.",
@@ -204,7 +204,7 @@ export const portfolioContent: PortfolioContent = {
     {
       label: "Now",
       value:
-        "Applied AI engineer building supervision, sandboxing and evaluation for coding agents",
+        "AI engineer building supervision, sandboxing and evaluation for coding agents",
     },
     { label: "Published at", value: "IEEE MSWiM 2025" },
   ],
@@ -233,14 +233,21 @@ export const portfolioContent: PortfolioContent = {
       ],
     },
     {
-      id: "agent-hub",
-      name: "Agent Hub",
+      id: "torq-code",
+      name: "Torq Code",
       placement: "selected",
       summary:
-        "An always-on agent platform. A coordinator agent with file-based memory picks the model for each job and dispatches work to cloud workers, an always-on server or a private local lane.",
+        "Stops parallel coding agents landing conflicting, out-of-scope or weakly tested changes on a git repo: file leases over MCP, one verified landing lane, and an append-only event log.",
       description:
-        "An exit gateway built into Claude Code's and Codex's own permission layer checks every outward action before it runs.",
-      stack: ["Claude Projects", "Claude Code", "T3 Code", "MCP", "Tailscale"],
+        "Benchmarked against a merge queue on 21 real issues and security advisories: cost and time matched, Torq Code passed the hidden tests in 60 of 63 runs and the merge queue in 57, and no run broke trunk.",
+      stack: ["Go", "Python", "SQLite", "Docker", "MCP"],
+      links: [
+        {
+          label: "github.com/rutts29/torqcode",
+          href: "https://github.com/rutts29/torqcode",
+          prefix: "GitHub",
+        },
+      ],
     },
     {
       id: "agentlog",
@@ -258,15 +265,6 @@ export const portfolioContent: PortfolioContent = {
           prefix: "GitHub",
         },
       ],
-    },
-    {
-      id: "driftbench",
-      name: "DriftBench",
-      placement: "selected",
-      status: { label: "In progress", tone: "now" },
-      summary:
-        "An open benchmark for drift in long coding-agent sessions, with cross-provider judges and a headless runner anyone can rerun.",
-      stack: [],
     },
     {
       id: "driftctl",
@@ -365,7 +363,7 @@ export const portfolioContent: PortfolioContent = {
       summary:
         "An undergraduate research project for finding and classifying smart-contract vulnerabilities from both source code and program structure.",
       description:
-        "I fine-tuned CodeBERT on more than 47,000 smart contracts, explored graph models over abstract syntax trees and control-flow graphs, and built template-based fixes for reentrancy and arithmetic-overflow cases.",
+        "I fine-tuned CodeBERT on more than 47,000 smart contracts, explored graph neural networks (GNNs) over abstract syntax trees and control-flow graphs, and built template-based fixes for reentrancy and arithmetic-overflow cases.",
       stack: ["Python", "PyTorch", "Transformers"],
     },
   ],
@@ -416,7 +414,6 @@ export const portfolioContent: PortfolioContent = {
         { label: "Git", badgeSrc: "/badges/git.svg", badgeWidth: 43 },
         { label: "Linux", badgeSrc: "/badges/linux.svg", badgeWidth: 57 },
         { label: "AWS", badgeSrc: "/badges/aws.svg", badgeWidth: 35 },
-        { label: "Google Cloud", badgeSrc: "/badges/google-cloud.svg", badgeWidth: 51 },
         { label: "Cloudflare", badgeSrc: "/badges/cloudflare.svg", badgeWidth: 83 },
       ],
     },
@@ -428,11 +425,10 @@ export const portfolioContent: PortfolioContent = {
       role: "AI Engineer & ML Researcher",
       duration: "Apr 2025 – Sep 2026",
       details: [
-        "Built the production foundation of CredShields One, an AI-assisted penetration-testing platform: sandboxed scan execution and the orchestrator/sub-agent architecture.",
-        "Built whole-repository GitHub indexing and RAG for white-box scans.",
-        "Owned SolidityScan's RAG and function-level AI pipeline end to end, extending LLM false-positive checks from 2–3 vulnerability categories to all of them, grounded in Solodit findings.",
-        "Fine-tuned and published Solidity-CodeGen-v0.1 (Qwen3-4B), served with vLLM in an OpenZeppelin MCP workflow. Fine-tuned 8–12B models with LoRA for vulnerability-detection research.",
-        "Built and shipped OpenHands-based agents for Slack debugging, issue creation and pull requests, plus a priority-aware CI agent with restricted production permissions.",
+        "Owned the AI layer that cuts the false positives customers see in SolidityScan, a smart-contract security scanner: an LLM re-checks each finding against similar real audit findings retrieved from Solodit (RAG). Extended it from 2–3 vulnerability categories to all of them.",
+        "Built the production foundation of CredShields One, an AI penetration-testing platform: the orchestrator agent that splits each test into tasks for sub-agents, and the sandboxes every scan runs in.",
+        "Built OpenHands agents over the Agent Communication Protocol (ACP) that the engineering team called from Slack to debug problems, create issues and open PRs.",
+        "Fine-tuned and published Solidity-CodeGen-v0.1 (Qwen3-4B) and served it with vLLM in an OpenZeppelin MCP workflow; fine-tuned 8–12B-parameter models with LoRA for vulnerability-detection research.",
       ],
       relatedLinks: [
         {
@@ -616,7 +612,7 @@ export const portfolioContent: PortfolioContent = {
       {
         meta: "Now · Agents",
         lead: "Keeping long agent sessions on course.",
-        body: "Long-running agents can drift from what they were asked. I wanted a clear record of what agents actually do, and a way to keep them aligned with the goal without standing over them. That work includes agentlog, driftctl and Keeping Agents Honest.",
+        body: "Long-running agents can drift from what they were asked. I wanted a clear record of what agents actually do, and a way to keep them aligned with the goal without standing over them. That work includes Keeping Agents Honest, Torq Code, agentlog and driftctl.",
         roles: [],
       },
     ],

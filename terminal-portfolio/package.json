@@ -2,10 +2,10 @@
   "name": "0xruttsportfolio",
   "version": "0.1.0",
   "private": true,
-  "packageManager": "bun@1.3.14",
+  "packageManager": "bun@1.4.5",
   "engines": {
-    "node": ">=24.18.0 <25",
-    "bun": "1.3.14"
+    "node": ">=26.14.0 <27",
+    "bun": "1.4.5"
   },
   "scripts": {
     "dev": "node scripts/prepare-pdfjs.mjs && next dev",
@@ -13,6 +13,8 @@
     "start": "next start",
     "check:repo": "node scripts/check-repo-hygiene.mjs",
     "check:public": "node scripts/check-public-assets.mjs",
+    "deploy": "sh scripts/deploy.sh",
+    "resume:upload": "sh scripts/upload-resume.sh",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "verify": "bun run check:repo && bun run typecheck && bun run lint && bun run build && bun run check:public"
@@ -29,7 +31,7 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "4.3.3",
-    "@types/node": "24.13.3",
+    "@types/node": "26.6.10",
     "@types/react": "19.2.18",
     "@types/react-dom": "19.2.4",
     "eslint": "9.39.5",

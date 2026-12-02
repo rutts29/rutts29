@@ -11,3 +11,6 @@ plan.md
 *.p12
 *.pem
 *.pfx
+
+# vercel cli
+.vercel

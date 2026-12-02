@@ -10,7 +10,7 @@
   </p>
 </div>
 
-I'm an AI engineer who needs to know why things are the way they are. Right now that means coding agents: letting them run long and unattended while they stay sandboxed, honest and on what the person actually asked for, without someone watching every step.
+I'm an AI engineer who needs to know why things are the way they are. I work on making AI systems trustworthy enough to leave alone. In practice that's coding agents that run unattended and stay sandboxed, honest and on what the person asked for. More and more I'm drawn to the research side of the same question, AI safety: whether a model can be trusted, and how we'd know.
 
 ## Selected work
 
@@ -26,21 +26,26 @@ A supervisor for unmodified Claude Code and Codex. [Case study](https://claude.a
 
 `Rust` · `gVisor` · `Claude Code` · `Codex`
 
-### [agentlog](https://github.com/rutts29/agentlog) & Agent Hub
+### [Torq Code](https://github.com/rutts29/torqcode)
 
-Local-first observability for coding agents, and the always-on agent platform built on top of it.
+A coordination layer that lets several coding agents work on one git repository at once.
 
-- agentlog normalizes sessions from 7 coding-agent tools (Codex, Claude Code, Cursor, Grok and more) into a provenance-tracked SQLite ledger, served through a CLI, a dashboard and read-only MCP tools.
-- The hub's file-memory coordinator picks the model per job and routes work to cloud workers, an always-on server or a local lane. An exit gateway checks every outward action before it runs.
-- No public ports (Tailscale only), and credentials are injected at the network proxy, never stored on worker VMs.
+- Gives each agent a lease on the files it means to change. Leases are shared by default, so two agents can work in one file, and a real conflict goes back to the agent that wrote it before anything lands.
+- Lands every change through one verified lane: each change is rebased, tested in a sandboxed container with no network, and trunk moves only to the exact commit that was verified. A change that touches files outside its lease is refused.
+- Records every decision in an append-only SQLite event log that state is rebuilt from, so the daemon recovers from a `kill -9`, even mid-landing. Agents use it through ten MCP tools, and a read-only web console shows who is in which files and what each landing decided.
+- Measured against a merge queue on 21 tasks from real issues and security advisories in pydantic-ai, agno and fastmcp, with the rules fixed before the run: level on cost and time, hidden tests passed in 60 of 63 runs against the queue's 57, and no run broke trunk.
 
-`Python` · `TypeScript` · `SQLite` · `MCP` · `Tailscale`
+`Go` · `Python` · `SQLite` · `Docker` · `MCP`
+
+### More
+
+- [agentlog](https://github.com/rutts29/agentlog): local-first observability for coding agents. It normalizes sessions from 7 tools into a provenance-tracked SQLite ledger, served through a CLI, a dashboard and read-only MCP tools.
 
 ## Experience
 
 - **AI Engineer & ML Researcher, [CredShields](https://credshields.com/)** · Apr 2025 – Sep 2026 · Remote
-  - Built the production foundation of [CredShields One](https://one.credshields.com/), an AI-assisted penetration-testing platform with sandboxed scans and an orchestrator/sub-agent architecture.
-  - Owned [SolidityScan](https://solidityscan.com/)'s RAG and function-level AI pipeline, and extended its LLM false-positive checks from 2–3 vulnerability categories to all of them.
+  - Owned the AI layer of [SolidityScan](https://solidityscan.com/) that cuts the false positives customers see: an LLM re-checks each finding against similar real audit findings (RAG), extended from 2–3 vulnerability categories to all of them.
+  - Built the production foundation of [CredShields One](https://one.credshields.com/), an AI penetration-testing platform where an orchestrator agent splits each test across sub-agents that run scans in sandboxes.
   - Built OpenHands agents over the Agent Communication Protocol (ACP) for Slack debugging, issues and pull requests.
   - Fine-tuned and published Solidity-CodeGen-v0.1 (Qwen3-4B) with LoRA, served with vLLM in an OpenZeppelin MCP workflow.
 - **[Sheridan Centre for Applied AI](https://www.sheridancollege.ca/research/centres/applied-ai)** · May 2024 – Apr 2025 · Applied research with industry partners
@@ -54,4 +59,4 @@ Local-first observability for coding agents, and the always-on agent platform bu
 
 Honours BSc in Computer Science, Sheridan College. Thesis on smart-contract vulnerability detection with CodeBERT and graph models.
 
-Open to applied AI, agent infrastructure and Forward-Deployed roles.
+Open to applied AI, agent infrastructure, Forward-Deployed and AI safety research roles.

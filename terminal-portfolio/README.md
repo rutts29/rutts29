@@ -2,7 +2,7 @@
 
 Personal portfolio for [0xrutts.com](https://www.0xrutts.com).
 
-Positioning: **Applied AI Engineer**.
+Positioning: **AI Engineer**.
 
 ## Routes
 
@@ -19,8 +19,8 @@ Positioning: **Applied AI Engineer**.
 - Tailwind CSS 4
 - Plain CSS for the portfolio (`app/simple-portfolio.css`), themed before first paint
 - GSAP + Lenis (dormant terminal implementation only)
-- Package manager: **Bun** `1.3.14` (see `packageManager` / `.bun-version`)
-- Node: `>=24.18 <25` (LTS line)
+- Package manager: **Bun** `1.4.5` (see `packageManager` / `.bun-version`)
+- Node: `>=26.14 <27` (LTS line)
 
 Install is locked with exact versions, frozen lockfile-friendly, and lifecycle scripts disabled (`bunfig.toml`) for supply-chain hygiene.
 
@@ -50,6 +50,17 @@ git config core.hooksPath .githooks
 The hook runs `bun run check:repo --staged` and rejects environment files, oversized unscanned blobs, private-key formats, and common token signatures without reading ignored local files. `bun run check:repo` covers tracked and untracked committable files.
 
 After a production build, `bun run check:public` scans browser assets and prerendered responses for local paths, common credential patterns, and public source maps. It reports file names and finding categories without printing matched values.
+
+## Deploys
+
+The Vercel project `portfolio` builds this repository with Root Directory `terminal-portfolio`. Git deployments are off: pushing to GitHub does not deploy.
+
+- `bun run deploy` creates a preview deployment of the committed `HEAD`.
+- `bun run deploy --prod` deploys production. It requires a clean `main` that matches `origin/main`.
+- Both upload a `git archive` of `HEAD`, so untracked files and local `.env` files never reach Vercel.
+- `bun run resume:upload path/to/resume.pdf` replaces `ruttansh-resume.pdf` in the Blob store in place; `/resume` serves it with no redeploy.
+
+Setup on a new machine: install the Vercel CLI, run `vercel login`, then run `vercel link --project portfolio` at the repository root.
 
 ## Content architecture
 
