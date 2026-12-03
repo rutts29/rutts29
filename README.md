@@ -30,23 +30,23 @@ A supervisor for unmodified Claude Code and Codex. [Case study](https://claude.a
 
 A coordination layer that lets several coding agents work on one git repository at once.
 
-- Gives each agent a lease on the files it means to change. Leases are shared by default, so two agents can work in one file, and a real conflict goes back to the agent that wrote it before anything lands.
+- Gives each agent a lease on the files it means to change. Leases are shared by default, so two agents can work in one file, and a real conflict goes back to the agent whose change caused it, before anything lands.
 - Lands every change through one verified lane: each change is rebased, tested in a sandboxed container with no network, and trunk moves only to the exact commit that was verified. A change that touches files outside its lease is refused.
 - Records every decision in an append-only SQLite event log that state is rebuilt from, so the daemon recovers from a `kill -9`, even mid-landing. Agents use it through ten MCP tools, and a read-only web console shows who is in which files and what each landing decided.
-- Measured against a merge queue on 21 tasks from real issues and security advisories in pydantic-ai, agno and fastmcp, with the rules fixed before the run: level on cost and time, hidden tests passed in 60 of 63 runs against the queue's 57, and no run broke trunk.
+- Measured against a merge queue on 21 tasks from real issues and security advisories in pydantic-ai, agno and fastmcp, with the rules fixed before the run: same cost and time, hidden tests passed in 60 of 63 runs versus the queue's 57, and no run broke trunk.
 
 `Go` · `Python` · `SQLite` · `Docker` · `MCP`
 
 ### More
 
-- [agentlog](https://github.com/rutts29/agentlog): local-first observability for coding agents. It normalizes sessions from 7 tools into a provenance-tracked SQLite ledger, served through a CLI, a dashboard and read-only MCP tools.
+- [agentlog](https://github.com/rutts29/agentlog): local-first observability for coding agents. It normalizes sessions from seven coding tools into a provenance-tracked SQLite ledger, served through a CLI, a dashboard and read-only MCP tools.
 
 ## Experience
 
 - **AI Engineer & ML Researcher, [CredShields](https://credshields.com/)** · Apr 2025 – Sep 2026 · Remote
-  - Owned the AI layer of [SolidityScan](https://solidityscan.com/) that cuts the false positives customers see: an LLM re-checks each finding against similar real audit findings (RAG), extended from 2–3 vulnerability categories to all of them.
+  - Owned the AI layer of [SolidityScan](https://solidityscan.com/) that cuts the false positives customers see: an LLM re-checks each finding against similar real audit findings (RAG). Extended it from 2–3 vulnerability categories to all of them.
   - Built the production foundation of [CredShields One](https://one.credshields.com/), an AI penetration-testing platform where an orchestrator agent splits each test across sub-agents that run scans in sandboxes.
-  - Built OpenHands agents over the Agent Communication Protocol (ACP) for Slack debugging, issues and pull requests.
+  - Built OpenHands agents over the Agent Communication Protocol (ACP) that the engineering team called from Slack to debug problems, create issues and open PRs.
   - Fine-tuned and published Solidity-CodeGen-v0.1 (Qwen3-4B) with LoRA, served with vLLM in an OpenZeppelin MCP workflow.
 - **[Sheridan Centre for Applied AI](https://www.sheridancollege.ca/research/centres/applied-ai)** · May 2024 – Apr 2025 · Applied research with industry partners
   - ML Researcher with [TELUS](https://www.telus.com/) · Jan – Apr 2025: VAE and DDPM models that synthesize RSSI fingerprints for indoor localization.
@@ -59,4 +59,4 @@ A coordination layer that lets several coding agents work on one git repository 
 
 Honours BSc in Computer Science, Sheridan College. Thesis on smart-contract vulnerability detection with CodeBERT and graph models.
 
-Open to applied AI, agent infrastructure, Forward-Deployed and AI safety research roles.
+Open to applied AI, agent infrastructure, forward-deployed and research roles.

@@ -67,19 +67,19 @@ export const portfolioSections = {
   work: {
     label: "Selected work",
     title: "AI systems",
-    intro: "Observability and control systems that make AI-assisted engineering easier to inspect, steer, and improve.",
+    intro: "Tools I built to supervise, coordinate and inspect coding agents.",
   },
   thinking: { label: "Thinking", title: "How I think about AI" },
   next: { label: "Next", title: "What's next" },
   focus: {
     label: "Skills",
     title: "Stack",
-    intro: "A focused view of the technologies I use to build and ship.",
+    intro: "What I build with.",
   },
   writing: {
     label: "Publications",
     title: "Published research",
-    intro: "Peer-reviewed work, with concise technical articles to follow.",
+    intro: "Peer-reviewed work.",
   },
   research: { label: "Research project", title: "Undergraduate thesis" },
 };
@@ -172,9 +172,9 @@ export const portfolioContent: PortfolioContent = {
       "AI Engineer. I build the systems around models: agent harnesses, orchestration, and evaluation-minded controls so AI work is reliable and reviewable.",
     headline: "Curious by default. Rigorous in practice.",
     hero:
-      "I'm an AI engineer who needs to know why things are the way they are. Sometimes that's curiosity about something new. Sometimes it's a problem I can't let go of. Either way, my agents and I dig in until it's fixed for good.",
+      "I'm an AI engineer who needs to know why things are the way they are. Sometimes that's a new model or tool, sometimes a bug I can't let go of. Either way, my agents and I dig in until I understand it and it's fixed.",
     heroDetail:
-      "When I'm not on my server building, breaking and fixing things, I'm on X catching new releases early and spotting problems worth solving with AI.",
+      "When I'm not on my server building, breaking and fixing things, I'm on X keeping up with AI, finding new tools to tinker with and problems worth solving.",
     personal: "Otherwise, I'm watching Suits or The Mentalist. Again.",
     about: [
       "My work spans secure agentic systems, developer and security tooling, and applied machine learning.",
@@ -217,7 +217,7 @@ export const portfolioContent: PortfolioContent = {
       summary:
         "A supervisor for unmodified Claude Code and Codex. It records the developer's instructions word for word, checks every commit against them, and corrects the agent mid-task.",
       description:
-        "Third-party repo commands run in gVisor sandboxes on a VPS with no nested virtualization, where microVMs like Firecracker can't run. In a 31-commit replay, kah's commit screen escalated 7 of 8 planted violations with 0 of 23 normal commits flagged. On real work (safetensors #878), kah caught three defects in Codex's commits, each fixed in the next commit. Built solo, end to end.",
+        "In a 31-commit replay, kah's commit screen flagged 7 of 8 planted violations and none of the 23 normal commits. On a live task (safetensors #878), it caught three defects in Codex's commits, each fixed in the next commit. Third-party repo commands run in gVisor sandboxes on a VPS with no nested virtualization, where microVMs like Firecracker can't run. Built solo, end to end.",
       stack: ["Rust", "gVisor", "Claude Code", "Codex"],
       links: [
         {
@@ -237,9 +237,9 @@ export const portfolioContent: PortfolioContent = {
       name: "Torq Code",
       placement: "selected",
       summary:
-        "Stops parallel coding agents landing conflicting, out-of-scope or weakly tested changes on a git repo: file leases over MCP, one verified landing lane, and an append-only event log.",
+        "Lets several coding agents work on one git repo without landing conflicting, out-of-scope or weakly tested changes: file leases over MCP, one verified landing lane, and an append-only event log.",
       description:
-        "Benchmarked against a merge queue on 21 real issues and security advisories: cost and time matched, Torq Code passed the hidden tests in 60 of 63 runs and the merge queue in 57, and no run broke trunk.",
+        "Benchmarked against a merge queue on 21 tasks from real issues and security advisories in pydantic-ai, agno and fastmcp: same cost and time, hidden tests passed in 60 of 63 runs versus the queue's 57, and no run broke trunk.",
       stack: ["Go", "Python", "SQLite", "Docker", "MCP"],
       links: [
         {
@@ -256,7 +256,7 @@ export const portfolioContent: PortfolioContent = {
       summary:
         "A local observability workspace that shows what AI coding agents did, where sessions broke down, and which working patterns recur across projects and tools.",
       description:
-        "I built read-only adapters for seven coding tools (Codex CLI, Claude Code, Cursor, Warp, Hermes, T3 Code, Grok), source-verified session analysis, and reviewable suggestions for improving AGENTS.md and skill files without changing them automatically.",
+        "Read-only adapters for seven coding tools (Codex CLI, Claude Code, Cursor, Warp, Hermes, T3 Code, Grok), session analysis traced back to the raw logs, and suggested edits to AGENTS.md and skill files that I review before anything changes.",
       stack: ["Python", "TypeScript", "SQLite", "MCP"],
       links: [
         {
@@ -271,9 +271,9 @@ export const portfolioContent: PortfolioContent = {
       name: "driftctl",
       placement: "additional",
       summary:
-        "The Codex continuity layer that grew into Keeping Agents Honest.",
+        "The Codex hook tool that grew into Keeping Agents Honest.",
       description:
-        "I built source-linked intent tracking and deterministic conflict checks, so accepted goals and later instructions survive compaction while ambiguous changes return to the user for review.",
+        "Tracks accepted goals and later instructions, each linked to where it was said, so they survive context compaction. Deterministic conflict checks send ambiguous changes back to the developer for review.",
       stack: ["Rust", "Codex hooks"],
       links: [
         {
@@ -290,7 +290,7 @@ export const portfolioContent: PortfolioContent = {
       summary:
         "A restaurant shift operations desk where a manager and browser agent coordinate orders, stock, labor, and handoffs using the same revisioned state.",
       description:
-        "I built 16 page-scoped WebMCP tools with deterministic previews, stale-write protection, and human approval before changes are adopted.",
+        "16 page-scoped WebMCP tools with deterministic previews, stale-write protection, and human approval before changes are applied.",
       stack: ["TypeScript", "React", "WebMCP"],
       links: [
         {
@@ -361,7 +361,7 @@ export const portfolioContent: PortfolioContent = {
       name: "Smart-contract vulnerability detection",
       placement: "research",
       summary:
-        "An undergraduate research project for finding and classifying smart-contract vulnerabilities from both source code and program structure.",
+        "Finding and classifying smart-contract vulnerabilities from both source code and program structure.",
       description:
         "I fine-tuned CodeBERT on more than 47,000 smart contracts, explored graph neural networks (GNNs) over abstract syntax trees and control-flow graphs, and built template-based fixes for reentrancy and arithmetic-overflow cases.",
       stack: ["Python", "PyTorch", "Transformers"],
@@ -517,7 +517,7 @@ export const portfolioContent: PortfolioContent = {
       title:
         "Low-Error Indoor Positioning via Synthetic RSSI Augmentation and Zx–WKNN Hybrid Model",
       summary:
-        "IEEE MSWiM 2025. Co-authored work on synthetic RSSI augmentation and hybrid indoor localization from the Sheridan and TELUS collaboration.",
+        "Co-authored in a Sheridan–TELUS collaboration. My part: the VAE and DDPM models that generate the synthetic RSSI fingerprints.",
       meta: "IEEE MSWiM 2025 · Conference paper",
       links: [
         {
@@ -539,7 +539,7 @@ export const portfolioContent: PortfolioContent = {
       {
         meta: "2022 – 2025 · Foundations",
         lead: "Computer science, with a machine learning specialization.",
-        body: "I chose computer science to understand how software works, and picked the machine learning specialization early, before the current wave. AI was the obvious direction for a Tony Stark fan. I expected this future; I didn't expect it this soon.",
+        body: "I chose computer science because I wanted to understand how software works. For a Tony Stark fan, AI was the obvious direction, so I specialized in machine learning.",
         roles: [
           {
             title: "Honours BSc, Computer Science (Data Analytics & ML)",
@@ -550,8 +550,8 @@ export const portfolioContent: PortfolioContent = {
       },
       {
         meta: "2024 – 2025 · Research",
-        lead: "Research-trained, built for applied work.",
-        body: "Two research terms at Sheridan's Centre for Applied AI: fracture-risk models with Osteoporosis Canada, then generative models for indoor positioning with TELUS, published at IEEE MSWiM 2025. The training stuck: before I build anything, I study the problem properly. Where I do my best work, though, is the applied side: a prototype running by the end of the week, tested against the real problem, and kept only if it holds. Research taught me to ask the right question. Shipping is where I answer it.",
+        lead: "Research with industry partners.",
+        body: "Two research terms at Sheridan's Centre for Applied AI: fracture-risk prediction with Osteoporosis Canada, then generative models for indoor positioning with TELUS, published at IEEE MSWiM 2025. Every model had to answer a partner's actual question, so I learned to study the problem properly, then test quickly against their data. I still work that way.",
         roles: [
           {
             title: "ML Researcher",
@@ -591,11 +591,11 @@ export const portfolioContent: PortfolioContent = {
       {
         meta: "2025 – 2026 · Applied AI",
         lead: "Production AI for a security platform.",
-        body: "At CredShields I built the production foundation of CredShields One, an AI-assisted penetration-testing platform: sandboxed scan execution and the orchestrator and sub-agent architecture. I also owned the AI pipeline behind SolidityScan, a smart-contract scanner, from RAG to function-level analysis.",
+        body: "At CredShields I built the production foundation of CredShields One, an AI penetration-testing platform: sandboxed scan execution and the orchestrator and sub-agent architecture. I also owned the AI layer in SolidityScan, a smart-contract scanner, that cuts the false positives customers see.",
         highlights: [
-          "Extended SolidityScan's LLM false-positive checks from 2–3 vulnerability categories to all categories, grounded in Solodit findings.",
+          "Extended its LLM re-check from 2–3 vulnerability categories to all of them, comparing each finding against similar audit findings from Solodit.",
           "Fine-tuned and published Solidity-CodeGen-v0.1, a Qwen3-4B model, and served it with vLLM in an OpenZeppelin MCP workflow.",
-          "Shipped OpenHands-based agents for Slack debugging, issue creation and pull requests, plus a priority-aware CI agent with restricted production permissions.",
+          "Built OpenHands agents the engineering team called from Slack to debug problems, create issues and open PRs.",
         ],
         roles: [
           {
@@ -611,14 +611,14 @@ export const portfolioContent: PortfolioContent = {
       },
       {
         meta: "Now · Agents",
-        lead: "Keeping long agent sessions on course.",
-        body: "Long-running agents can drift from what they were asked. I wanted a clear record of what agents actually do, and a way to keep them aligned with the goal without standing over them. That work includes Keeping Agents Honest, Torq Code, agentlog and driftctl.",
+        lead: "Tools for unattended agents.",
+        body: "Now I build tools for agents that run without someone watching: Keeping Agents Honest keeps an agent on the developer's instructions, Torq Code lets several agents share one repo safely, and agentlog records what they actually did.",
         roles: [],
       },
     ],
     thinking: [
       "LLMs learned from people, so in many ways they act like people. They forget things, make confident mistakes, behave the way they were taught, and need correcting.",
-      "A modern model knows more than most experts, but its judgement is still early-career. So I design systems the way I'd teach my younger self: a clear goal, room to work, and someone checking the result.",
+      "A modern model knows more than most experts, but its judgement is still early-career. So I treat it like a strong new hire: a clear goal, room to work, and someone checking the result.",
     ],
     next: [
       "Agents already write much of today's code, and the big labs are using AI to build better AI. What's still being worked out is the layer between a capable model and a dependable system: the harnesses, evaluations and controls that let agents be trusted with real work, in software first and then in every field that runs on it.",
@@ -631,7 +631,7 @@ export const portfolioContent: PortfolioContent = {
   contact: {
     heading: "Let's talk.",
     intro:
-      "Open to applied AI, agent infrastructure and forward-deployed roles.",
+      "Open to applied AI, agent infrastructure, forward-deployed and research roles.",
     links: [
       {
         label: "rutts291@gmail.com",
